@@ -1,0 +1,5 @@
+{
+  "name": "Brocéliande Triathlon Athlete Profile",
+  "description": "A comprehensive onboarding form for athletes of the Brocéliande Triathlon club. The application collects detailed information and uses AI to generate a synthetic strategic profile to help coaches and athletes optimize their training.",
+  "requestFramePermissions": []
+}
