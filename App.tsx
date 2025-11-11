@@ -16,9 +16,13 @@ import Step6 from './components/steps/Step6';
 import Step7 from './components/steps/Step7';
 import Summary from './components/Summary';
 import LandingPage from './components/LandingPage';
+import Dashboard from './components/dashboard/Dashboard';
+
+type AppView = 'landing' | 'form' | 'dashboard';
 
 const App: React.FC = () => {
-    const [currentStep, setCurrentStep] = useState(-1); // -1 for Landing Page
+    const [currentView, setCurrentView] = useState<AppView>('landing');
+    const [currentStep, setCurrentStep] = useState(0);
     const [formData, setFormData] = useState<FormData>(initialFormData);
     const [apiStatus, setApiStatus] = useState<ApiStatus>('checking');
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,11 +32,20 @@ const App: React.FC = () => {
     useEffect(() => {
         checkGeminiApiStatus().then(setApiStatus);
     }, []);
-    
+
     const handleStartForm = () => {
-      setCurrentStep(0);
-      window.scrollTo(0,0);
-    }
+        setCurrentView('form');
+        setCurrentStep(0);
+        setFormData(initialFormData);
+        setDbResult(null);
+        setValidationError(null);
+        window.scrollTo(0, 0);
+    };
+
+    const handleGoToDashboard = () => {
+        setCurrentView('dashboard');
+        window.scrollTo(0, 0);
+    };
 
     const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value, type } = e.target;
@@ -137,8 +150,12 @@ const App: React.FC = () => {
         }
     };
 
-    if (currentStep === -1) {
-        return <LandingPage onStart={handleStartForm} />;
+    if (currentView === 'landing') {
+        return <LandingPage onStart={handleStartForm} onGoToDashboard={handleGoToDashboard} />;
+    }
+
+    if (currentView === 'dashboard') {
+        return <Dashboard onNavigateToForm={handleStartForm} />;
     }
 
     const isSummaryStep = currentStep === TOTAL_FORM_STEPS;

@@ -65,3 +65,25 @@ export interface MindsetQuestion {
     id: keyof FormData;
     text: string;
 }
+
+// Dashboard types
+export interface Athlete extends FormData {
+    id: string;
+    registration_date?: string;
+}
+
+export interface DashboardStats {
+    totalAthletes: number;
+    byGender: { [key: string]: number };
+    byDiscipline: { [key: string]: number };
+    byLevel: { [key: string]: number };
+    averageAge: number;
+    averageTrainingVolume: string;
+}
+
+export interface DashboardFilters {
+    search: string;
+    discipline: string;
+    level: string;
+    gender: string;
+}
