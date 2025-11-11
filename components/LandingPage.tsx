@@ -24,9 +24,10 @@ const FeatureCard: React.FC<{ icon: string, title: string, description: string }
 
 interface LandingPageProps {
     onStart: () => void;
+    onGoToDashboard: () => void;
 }
 
-const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
+const LandingPage: React.FC<LandingPageProps> = ({ onStart, onGoToDashboard }) => {
     
     const scrollToFeatures = () => {
         document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
@@ -47,9 +48,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
                         <a href="#" className="flex items-center bg-orange-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-orange-600 transition-colors">
                             <HomeIcon /> Accueil
                         </a>
-                        <a href="#" className="flex items-center bg-white/20 backdrop-blur-sm text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/30 transition-colors">
-                           <AthletesIcon /> Athlètes
-                        </a>
+                        <button onClick={onGoToDashboard} className="flex items-center bg-white/20 backdrop-blur-sm text-white font-semibold py-2 px-4 rounded-lg hover:bg-white/30 transition-colors">
+                           <AthletesIcon /> Dashboard
+                        </button>
                     </nav>
                 </div>
             </header>
@@ -63,7 +64,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
                             <button onClick={onStart} className="flex items-center bg-white text-orange-600 font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-300">
                                 <CreateProfileIcon /> Créer Mon Profil
                             </button>
-                             <button onClick={scrollToFeatures} className="bg-white/20 backdrop-blur-sm text-white font-semibold py-3 px-6 rounded-lg hover:bg-white/30 transition-colors">
+                            <button onClick={onGoToDashboard} className="flex items-center bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-700 transform hover:scale-105 transition-all duration-300">
+                                <AthletesIcon /> Tableau de Bord
+                            </button>
+                            <button onClick={scrollToFeatures} className="bg-white/20 backdrop-blur-sm text-white font-semibold py-3 px-6 rounded-lg hover:bg-white/30 transition-colors">
                                 Découvrir J.A.R.V.I.S.
                             </button>
                         </div>
